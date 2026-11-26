@@ -1,0 +1,180 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and personal tracking preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "email": { "type": "string", "description": "User email address." },
+        "photoUrl": { "type": "string", "description": "Optional avatar URL." },
+        "dailyTargetMinutes": { "type": "integer", "description": "Daily focus goal in minutes." },
+        "remindersEnabled": { "type": "boolean", "description": "Whether notifications are enabled." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "displayName", "email", "dailyTargetMinutes", "remindersEnabled", "createdAt", "updatedAt"]
+    },
+    "ActivityRecord": {
+      "title": "ActivityRecord",
+      "description": "A recorded daily activity with category, timestamp, status, notes, and optional attachment.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string", "enum": ["Work", "Study", "Exercise", "Programming", "Finance", "Personal", "Other"] },
+        "dateKey": { "type": "string", "description": "YYYY-MM-DD local date key." },
+        "timeLabel": { "type": "string", "description": "HH:mm local time." },
+        "durationMinutes": { "type": "integer" },
+        "status": { "type": "string", "enum": ["COMPLETED", "PENDING", "MISSED"] },
+        "notes": { "type": "string" },
+        "attachmentUri": { "type": "string" },
+        "attachmentName": { "type": "string" },
+        "attachmentType": { "type": "string", "enum": ["IMAGE", "DOCUMENT"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "description", "category", "dateKey", "timeLabel", "durationMinutes", "status", "notes", "createdAt", "updatedAt"]
+    },
+    "GoalItem": {
+      "title": "GoalItem",
+      "description": "Personal goal with timeframe, deadline, progress percentage, and completion status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "timeframe": { "type": "string", "enum": ["DAILY", "WEEKLY", "MONTHLY", "LONG_TERM"] },
+        "deadlineDate": { "type": "string", "description": "YYYY-MM-DD" },
+        "progressPercent": { "type": "integer" },
+        "status": { "type": "string", "enum": ["ACTIVE", "COMPLETED"] },
+        "completedDate": { "type": "string", "description": "YYYY-MM-DD" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "description", "timeframe", "deadlineDate", "progressPercent", "status", "createdAt", "updatedAt"]
+    },
+    "HabitItem": {
+      "title": "HabitItem",
+      "description": "Tracked habit with category, weekly target, and streak counters.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string", "enum": ["Reading", "Studying", "Exercise", "Learning Programming", "Personal Development", "Financial Discipline", "Custom"] },
+        "targetPerWeek": { "type": "integer" },
+        "currentStreak": { "type": "integer" },
+        "bestStreak": { "type": "integer" },
+        "totalCheckIns": { "type": "integer" },
+        "lastCheckedDate": { "type": "string" },
+        "reminderTime": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "category", "targetPerWeek", "currentStreak", "bestStreak", "totalCheckIns", "createdAt", "updatedAt"]
+    },
+    "HabitRecord": {
+      "title": "HabitRecord",
+      "description": "Daily habit check-in record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "habitId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "habitId", "dateKey", "completed", "createdAt", "updatedAt"]
+    },
+    "JournalEntry": {
+      "title": "JournalEntry",
+      "description": "Personal daily journal reflection, lessons, challenges, achievements, and tomorrow intentions.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "reflection": { "type": "string" },
+        "lessonsLearned": { "type": "string" },
+        "challenges": { "type": "string" },
+        "achievements": { "type": "string" },
+        "tomorrowIntentions": { "type": "string" },
+        "mood": { "type": "string", "enum": ["FOCUSED", "ENERGIZED", "CALM", "CHALLENGED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "reflection", "lessonsLearned", "challenges", "achievements", "tomorrowIntentions", "mood", "createdAt", "updatedAt"]
+    },
+    "AppReminder": {
+      "title": "AppReminder",
+      "description": "Scheduled reminder or milestone notification.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "reminderType": { "type": "string", "enum": ["ACTIVITY", "DEADLINE", "HABIT", "MILESTONE"] },
+        "dueDate": { "type": "string" },
+        "dueTime": { "type": "string" },
+        "read": { "type": "boolean" },
+        "enabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "message", "reminderType", "dueDate", "dueTime", "read", "enabled", "createdAt", "updatedAt"]
+    },
+    "AchievementBadge": {
+      "title": "AchievementBadge",
+      "description": "Unlocked user achievement milestone.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "code": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "unlockedAtDate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "code", "title", "description", "category", "unlockedAtDate", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile document isolated per authenticated UID."
+    },
+    "/users/{userId}/activities/{activityId}": {
+      "schema": { "$ref": "#/entities/ActivityRecord" },
+      "description": "User-scoped activity tracker records."
+    },
+    "/users/{userId}/goals/{goalId}": {
+      "schema": { "$ref": "#/entities/GoalItem" },
+      "description": "User-scoped personal goals."
+    },
+    "/users/{userId}/habits/{habitId}": {
+      "schema": { "$ref": "#/entities/HabitItem" },
+      "description": "User-scoped tracked habits."
+    },
+    "/users/{userId}/habit_records/{recordId}": {
+      "schema": { "$ref": "#/entities/HabitRecord" },
+      "description": "User-scoped daily habit check-in logs."
+    },
+    "/users/{userId}/journal_entries/{entryId}": {
+      "schema": { "$ref": "#/entities/JournalEntry" },
+      "description": "User-scoped personal journal entries."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/AppReminder" },
+      "description": "User-scoped reminders and milestone alerts."
+    },
+    "/users/{userId}/achievements/{achievementId}": {
+      "schema": { "$ref": "#/entities/AchievementBadge" },
+      "description": "User-scoped unlocked achievements."
+    }
+  }
+}

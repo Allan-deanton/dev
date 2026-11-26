@@ -1,0 +1,6 @@
+{
+  "name": "Track Record",
+  "description": "Personal development, activity, goal, habit, analytics, calendar, and journal tracker.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

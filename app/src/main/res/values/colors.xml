@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="navy_bg">#FF080E1A</color>
+    <color name="charcoal_card">#FF121B2E</color>
+    <color name="emerald_accent">#FF10B981</color>
+    <color name="sapphire_accent">#FF3B82F6</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Track Record</string>
+    <string name="app_tagline">Personal Development &amp; Progress Ledger</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_activities">Activities</string>
+    <string name="nav_goals">Goals</string>
+    <string name="nav_habits">Habits</string>
+    <string name="nav_journal">Journal</string>
+    <string name="nav_analytics">Analytics &amp; Reports</string>
+    <string name="nav_calendar">Calendar</string>
+    <string name="nav_notifications">Notifications</string>
+    <string name="nav_security">Account &amp; Backup</string>
+</resources>
